@@ -1,0 +1,821 @@
+/* إعدادات عامة */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    /* ألوان مريحة للعين */
+    --primary-color: #6366f1;
+    --secondary-color: #8b5cf6;
+    --success-color: #10b981;
+    --warning-color: #f59e0b;
+    --danger-color: #ef4444;
+    --info-color: #06b6d4;
+    
+    /* ألوان Neumorphic */
+    --bg-color: #e6e7ee;
+    --shadow-light: #ffffff;
+    --shadow-dark: #a3a8bf;
+    --text-primary: #1f2937;
+    --text-secondary: #6b7280;
+    --text-muted: #9ca3af;
+    
+    /* متغيرات الظلال */
+    --shadow-neumorphic: 9px 9px 16px var(--shadow-dark), -9px -9px 16px var(--shadow-light);
+    --shadow-neumorphic-inset: inset 6px 6px 10px var(--shadow-dark), inset -6px -6px 10px var(--shadow-light);
+    --shadow-neumorphic-pressed: inset 9px 9px 16px var(--shadow-dark), inset -9px -9px 16px var(--shadow-light);
+    
+    /* الخط */
+    --font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    font-family: var(--font-family);
+    background: var(--bg-color);
+    color: var(--text-primary);
+    line-height: 1.6;
+    overflow-x: hidden;
+}
+
+/* تصميم Neumorphic عام */
+.neumorphic-card {
+    background: var(--bg-color);
+    border-radius: 20px;
+    box-shadow: var(--shadow-neumorphic);
+    border: none;
+    transition: all 0.3s ease;
+}
+
+.neumorphic-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 12px 12px 20px var(--shadow-dark), -12px -12px 20px var(--shadow-light);
+}
+
+.neumorphic-btn {
+    background: var(--bg-color);
+    border: none;
+    border-radius: 15px;
+    padding: 12px 24px;
+    box-shadow: 6px 6px 12px var(--shadow-dark), -6px -6px 12px var(--shadow-light);
+    color: var(--text-primary);
+    font-weight: 500;
+    transition: all 0.2s ease;
+    cursor: pointer;
+}
+
+.neumorphic-btn:hover {
+    box-shadow: var(--shadow-neumorphic-inset);
+    transform: scale(0.98);
+}
+
+.neumorphic-btn:active {
+    box-shadow: var(--shadow-neumorphic-pressed);
+    transform: scale(0.96);
+}
+
+.neumorphic-btn.btn-primary {
+    background: linear-gradient(135deg, var(--primary-color), #4f46e5);
+    color: white;
+}
+
+.neumorphic-btn.btn-success {
+    background: linear-gradient(135deg, var(--success-color), #059669);
+    color: white;
+}
+
+.neumorphic-btn.btn-warning {
+    background: linear-gradient(135deg, var(--warning-color), #d97706);
+    color: white;
+}
+
+.neumorphic-input {
+    background: var(--bg-color);
+    border: none;
+    border-radius: 15px;
+    padding: 15px 20px;
+    box-shadow: var(--shadow-neumorphic-inset);
+    color: var(--text-primary);
+    font-size: 16px;
+    transition: all 0.3s ease;
+}
+
+.neumorphic-input:focus {
+    outline: none;
+    box-shadow: var(--shadow-neumorphic-inset), 0 0 0 3px rgba(99, 102, 241, 0.1);
+}
+
+/* واجهة تسجيل الدخول */
+.auth-container {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--bg-color);
+    padding: 20px;
+}
+
+.auth-card {
+    background: var(--bg-color);
+    border-radius: 30px;
+    padding: 40px;
+    box-shadow: var(--shadow-neumorphic);
+    width: 100%;
+    max-width: 450px;
+    animation: slideIn 0.6s ease;
+}
+
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.auth-header h2 {
+    color: var(--primary-color);
+    font-weight: 700;
+    margin-bottom: 30px;
+}
+
+.auth-tabs {
+    display: flex;
+    margin-bottom: 30px;
+    background: var(--bg-color);
+    border-radius: 15px;
+    padding: 5px;
+    box-shadow: var(--shadow-neumorphic-inset);
+}
+
+.auth-tab {
+    flex: 1;
+    background: transparent;
+    border: none;
+    padding: 12px;
+    border-radius: 10px;
+    color: var(--text-secondary);
+    font-weight: 500;
+    transition: all 0.3s ease;
+    cursor: pointer;
+}
+
+.auth-tab.active {
+    background: var(--bg-color);
+    color: var(--primary-color);
+    box-shadow: 4px 4px 8px var(--shadow-dark), -4px -4px 8px var(--shadow-light);
+}
+
+.auth-form {
+    display: none;
+}
+
+.auth-form.active {
+    display: block;
+    animation: fadeIn 0.4s ease;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+    color: var(--text-primary);
+    font-weight: 500;
+}
+
+/* الواجهة الرئيسية */
+.main-container {
+    min-height: 100vh;
+    background: var(--bg-color);
+}
+
+/* الشريط العلوي */
+.neumorphic-navbar {
+    background: var(--bg-color);
+    border-radius: 0 0 25px 25px;
+    box-shadow: var(--shadow-neumorphic);
+    padding: 15px 0;
+    margin-bottom: 20px;
+}
+
+.navbar-brand {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--primary-color);
+    text-decoration: none;
+}
+
+.dropdown-menu {
+    background: var(--bg-color);
+    border: none;
+    border-radius: 15px;
+    box-shadow: var(--shadow-neumorphic);
+    padding: 10px 0;
+}
+
+.dropdown-item {
+    color: var(--text-primary);
+    padding: 10px 20px;
+    border-radius: 10px;
+    margin: 2px 10px;
+    transition: all 0.2s ease;
+}
+
+.dropdown-item:hover {
+    background: var(--bg-color);
+    box-shadow: var(--shadow-neumorphic-inset);
+    color: var(--primary-color);
+}
+
+/* شريط المهام */
+.task-bar {
+    position: fixed;
+    top: 50%;
+    right: -300px;
+    transform: translateY(-50%);
+    width: 280px;
+    padding: 20px;
+    transition: right 0.4s ease;
+    z-index: 1000;
+}
+
+.task-bar.show {
+    right: 20px;
+}
+
+.task-item {
+    padding: 10px 15px;
+    margin: 5px 0;
+    background: var(--bg-color);
+    border-radius: 10px;
+    box-shadow: 4px 4px 8px var(--shadow-dark), -4px -4px 8px var(--shadow-light);
+    color: var(--text-primary);
+    transition: all 0.2s ease;
+}
+
+.task-item:hover {
+    box-shadow: var(--shadow-neumorphic-inset);
+}
+
+/* المحتوى الرئيسي */
+.main-content {
+    padding: 20px;
+    min-height: calc(100vh - 150px);
+}
+
+/* بطاقات الفئات */
+.category-card {
+    padding: 30px 20px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    height: 250px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.category-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, var(--primary-color), var(--secondary-color));
+    transform: scaleX(0);
+    transition: transform 0.3s ease;
+}
+
+.category-card:hover::before {
+    transform: scaleX(1);
+}
+
+.category-icon {
+    font-size: 4rem;
+    margin-bottom: 20px;
+    transform: scale(1);
+    transition: transform 0.3s ease;
+}
+
+.category-card:hover .category-icon {
+    transform: scale(1.1);
+}
+
+.category-title {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: 10px;
+}
+
+.category-description {
+    color: var(--text-secondary);
+    margin-bottom: 15px;
+}
+
+.category-count {
+    background: var(--bg-color);
+    padding: 8px 16px;
+    border-radius: 20px;
+    box-shadow: var(--shadow-neumorphic-inset);
+    color: var(--primary-color);
+    font-weight: 600;
+    display: inline-block;
+}
+
+/* نافذة عرض الملفات */
+.modal-content {
+    border: none;
+}
+
+.file-controls {
+    background: var(--bg-color);
+    padding: 20px;
+    border-radius: 15px;
+    box-shadow: var(--shadow-neumorphic-inset);
+}
+
+.upload-section input[type="file"] {
+    background: var(--bg-color);
+    border: 2px dashed var(--primary-color);
+    border-radius: 15px;
+    padding: 15px;
+    color: var(--text-primary);
+}
+
+.files-list {
+    max-height: 400px;
+    overflow-y: auto;
+    padding: 10px;
+}
+
+.file-item {
+    background: var(--bg-color);
+    border-radius: 15px;
+    padding: 15px 20px;
+    margin: 10px 0;
+    box-shadow: 4px 4px 8px var(--shadow-dark), -4px -4px 8px var(--shadow-light);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    transition: all 0.2s ease;
+    cursor: pointer;
+}
+
+.file-item:hover {
+    box-shadow: var(--shadow-neumorphic-inset);
+    transform: scale(0.98);
+}
+
+.file-info {
+    display: flex;
+    align-items: center;
+    flex: 1;
+}
+
+.file-icon {
+    font-size: 2rem;
+    margin-left: 15px;
+    width: 40px;
+    text-align: center;
+}
+
+.file-details h6 {
+    margin: 0;
+    color: var(--text-primary);
+    font-weight: 600;
+}
+
+.file-details small {
+    color: var(--text-secondary);
+}
+
+.file-actions {
+    display: flex;
+    gap: 10px;
+}
+
+.file-actions .btn {
+    padding: 8px 12px;
+    font-size: 0.9rem;
+}
+
+/* مشغل الصوت */
+.audio-player {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    left: 20px;
+    max-width: 500px;
+    margin: 0 auto;
+    padding: 15px 20px;
+    z-index: 1050;
+    animation: slideUp 0.4s ease;
+}
+
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateY(100px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.player-controls {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.player-info {
+    flex: 1;
+}
+
+.track-name {
+    font-weight: 600;
+    color: var(--text-primary);
+    margin-bottom: 5px;
+    font-size: 0.9rem;
+}
+
+.track-progress .form-range {
+    background: var(--bg-color);
+    border-radius: 10px;
+    height: 6px;
+    outline: none;
+    -webkit-appearance: none;
+}
+
+.track-progress .form-range::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    height: 16px;
+    width: 16px;
+    border-radius: 50%;
+    background: var(--primary-color);
+    box-shadow: var(--shadow-neumorphic);
+    cursor: pointer;
+}
+
+.track-progress .form-range::-moz-range-thumb {
+    height: 16px;
+    width: 16px;
+    border-radius: 50%;
+    background: var(--primary-color);
+    box-shadow: var(--shadow-neumorphic);
+    cursor: pointer;
+    border: none;
+}
+
+/* التصميم المتجاوب */
+@media (max-width: 768px) {
+    .auth-card {
+        margin: 10px;
+        padding: 30px 20px;
+    }
+    
+    .main-content {
+        padding: 10px;
+    }
+    
+    .category-card {
+        height: 200px;
+        margin-bottom: 20px;
+    }
+    
+    .category-icon {
+        font-size: 3rem;
+        margin-bottom: 15px;
+    }
+    
+    .category-title {
+        font-size: 1.2rem;
+    }
+    
+    .task-bar {
+        width: 90%;
+        right: -95%;
+    }
+    
+    .task-bar.show {
+        right: 5%;
+    }
+    
+    .audio-player {
+        right: 10px;
+        left: 10px;
+    }
+    
+    .neumorphic-navbar {
+        border-radius: 0 0 20px 20px;
+    }
+}
+
+@media (max-width: 576px) {
+    .auth-tabs {
+        flex-direction: column;
+    }
+    
+    .auth-tab {
+        margin-bottom: 5px;
+    }
+    
+    .file-controls .row {
+        flex-direction: column;
+    }
+    
+    .file-controls .col-md-6 {
+        margin-bottom: 15px;
+    }
+    
+    .file-item {
+        flex-direction: column;
+        text-align: center;
+        gap: 10px;
+    }
+    
+    .file-actions {
+        justify-content: center;
+        width: 100%;
+    }
+}
+
+/* تأثيرات إضافية */
+.fade-in {
+    animation: fadeIn 0.5s ease;
+}
+
+.slide-in-right {
+    animation: slideInRight 0.5s ease;
+}
+
+@keyframes slideInRight {
+    from {
+        opacity: 0;
+        transform: translateX(100px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+.pulse {
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    0% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.05);
+    }
+    100% {
+        transform: scale(1);
+    }
+}
+
+/* تخصيص شريط التمرير */
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--bg-color);
+    border-radius: 10px;
+    box-shadow: var(--shadow-neumorphic-inset);
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--primary-color);
+    border-radius: 10px;
+    box-shadow: var(--shadow-neumorphic);
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #4f46e5;
+}
+
+/* حالات التحميل */
+.loading {
+    display: inline-block;
+    width: 20px;
+    height: 20px;
+    border: 3px solid var(--shadow-dark);
+    border-radius: 50%;
+    border-top-color: var(--primary-color);
+    animation: spin 1s ease-in-out infinite;
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* تنبيهات مخصصة */
+.alert {
+    border: none;
+    border-radius: 15px;
+    box-shadow: var(--shadow-neumorphic);
+    padding: 15px 20px;
+}
+
+.alert-success {
+    background: linear-gradient(135deg, #d1fae5, #a7f3d0);
+    color: #065f46;
+}
+
+.alert-danger {
+    background: linear-gradient(135deg, #fee2e2, #fecaca);
+    color: #991b1b;
+}
+
+.alert-warning {
+    background: linear-gradient(135deg, #fef3c7, #fde68a);
+    color: #92400e;
+}
+
+.alert-info {
+    background: linear-gradient(135deg, #dbeafe, #bfdbfe);
+    color: #1e40af;
+}
+/* عارض PDF المحسن */
+.pdf-controls {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.pdf-viewer-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: #f8f9fa;
+    position: relative;
+}
+
+.loading-spinner {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+    z-index: 10;
+}
+
+#pdfCanvas {
+    border-radius: 10px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+    margin: 20px;
+    max-height: 70vh;
+    cursor: grab;
+}
+
+#pdfCanvas:active {
+    cursor: grabbing;
+}
+
+.page-info {
+    background: var(--bg-color);
+    padding: 5px 12px;
+    border-radius: 15px;
+    box-shadow: var(--shadow-neumorphic-inset);
+    font-size: 0.9rem;
+    color: var(--text-primary);
+    white-space: nowrap;
+}
+
+.page-navigation .input-group {
+    background: var(--bg-color);
+    border-radius: 15px;
+    box-shadow: var(--shadow-neumorphic);
+    overflow: hidden;
+}
+
+.page-navigation .form-control {
+    border: none;
+    background: transparent;
+    text-align: center;
+    font-size: 0.9rem;
+    box-shadow: none;
+}
+
+.page-navigation .btn {
+    border: none;
+    background: transparent;
+    padding: 6px 12px;
+}
+
+/* أيقونات التحكم */
+.pdf-controls .btn-group .btn {
+    padding: 6px 10px;
+    font-size: 0.9rem;
+    border-radius: 8px;
+    margin: 0 2px;
+}
+
+.pdf-controls .btn-group .btn:first-child {
+    border-radius: 10px 8px 8px 10px;
+    margin-right: 0;
+}
+
+.pdf-controls .btn-group .btn:last-child {
+    border-radius: 8px 10px 10px 8px;
+    margin-left: 0;
+}
+
+#zoomLevel {
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--primary-color);
+    min-width: 40px;
+    display: inline-block;
+    text-align: center;
+}
+
+/* تحسينات الاستجابة للجوال */
+@media (max-width: 768px) {
+    .pdf-controls {
+        flex-direction: column;
+        gap: 8px;
+        align-items: stretch;
+    }
+    
+    .pdf-controls .btn-group,
+    .page-info,
+    .page-navigation {
+        width: 100%;
+        justify-content: center;
+    }
+    
+    .modal-footer .d-flex {
+        flex-direction: column;
+        gap: 10px;
+    }
+    
+    .page-navigation {
+        order: 1;
+    }
+    
+    .ms-auto {
+        margin: 0 !important;
+        display: flex;
+        justify-content: center;
+        gap: 10px;
+    }
+    
+    #pdfCanvas {
+        margin: 10px;
+        max-height: 60vh;
+    }
+}
+
+@media (max-width: 576px) {
+    .pdf-controls .btn {
+        padding: 8px 10px;
+        font-size: 0.8rem;
+    }
+    
+    .page-info {
+        font-size: 0.8rem;
+        padding: 8px 10px;
+    }
+    
+    .modal-header {
+        flex-direction: column;
+        gap: 10px;
+        text-align: center;
+    }
+    
+    .modal-header .btn-close {
+        position: absolute;
+        top: 15px;
+        right: 15px;
+    }
+}

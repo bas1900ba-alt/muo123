@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مكتبة الموسيقى</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-icons/1.10.5/font/bootstrap-icons.min.css" rel="stylesheet">
+    <link href="style.css" rel="stylesheet">
+</head>
+<body>
+    <!-- واجهة تسجيل الدخول -->
+    <div id="authContainer" class="auth-container">
+        <div class="auth-card">
+            <div class="auth-header">
+                <h2 class="text-center mb-4">مكتبة الموسيقى</h2>
+                <div class="auth-tabs">
+                    <button class="auth-tab active" data-tab="login">تسجيل الدخول</button>
+                    <button class="auth-tab" data-tab="register">إنشاء حساب</button>
+                    <button class="auth-tab" data-tab="forgot">نسيان كلمة السر</button>
+                </div>
+            </div>
+
+            <!-- تسجيل الدخول -->
+            <div id="loginForm" class="auth-form active">
+                <div class="form-group">
+                    <label for="loginEmail">البريد الإلكتروني</label>
+                    <input type="email" class="form-control neumorphic-input" id="loginEmail" required>
+                </div>
+                <div class="form-group">
+                    <label for="loginPassword">كلمة المرور</label>
+                    <input type="password" class="form-control neumorphic-input" id="loginPassword" required>
+                </div>
+                <button type="button" class="btn neumorphic-btn btn-primary" onclick="login()">
+                    <i class="bi bi-box-arrow-in-right me-2"></i>تسجيل الدخول
+                </button>
+            </div>
+
+            <!-- إنشاء حساب -->
+            <div id="registerForm" class="auth-form">
+                <div class="form-group">
+                    <label for="registerName">الاسم الكامل</label>
+                    <input type="text" class="form-control neumorphic-input" id="registerName" required>
+                </div>
+                <div class="form-group">
+                    <label for="registerEmail">البريد الإلكتروني</label>
+                    <input type="email" class="form-control neumorphic-input" id="registerEmail" required>
+                </div>
+                <div class="form-group">
+                    <label for="registerPassword">كلمة المرور</label>
+                    <input type="password" class="form-control neumorphic-input" id="registerPassword" required>
+                </div>
+                <div class="form-group">
+                    <label for="confirmPassword">تأكيد كلمة المرور</label>
+                    <input type="password" class="form-control neumorphic-input" id="confirmPassword" required>
+                </div>
+                <button type="button" class="btn neumorphic-btn btn-success" onclick="register()">
+                    <i class="bi bi-person-plus me-2"></i>إنشاء حساب
+                </button>
+            </div>
+
+            <!-- نسيان كلمة المرور -->
+            <div id="forgotForm" class="auth-form">
+                <div class="form-group">
+                    <label for="forgotEmail">البريد الإلكتروني</label>
+                    <input type="email" class="form-control neumorphic-input" id="forgotEmail" required>
+                </div>
+                <button type="button" class="btn neumorphic-btn btn-warning" onclick="resetPassword()">
+                    <i class="bi bi-key me-2"></i>إعادة تعيين كلمة المرور
+                </button>
+                <div id="resetMessage" class="alert alert-success mt-3" style="display: none;">
+                    تم إرسال رابط إعادة تعيين كلمة المرور إلى بريدك الإلكتروني
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- الواجهة الرئيسية -->
+    <div id="mainContainer" class="main-container d-none">
+        <!-- الشريط العلوي -->
+        <nav class="navbar neumorphic-navbar">
+            <div class="container-fluid">
+                <div class="navbar-brand">
+                    <i class="bi bi-music-note-beamed me-2"></i>
+                    مكتبة الموسيقى
+                </div>
+                <div class="navbar-nav">
+                    <div class="nav-item dropdown">
+                        <button class="nav-link dropdown-toggle neumorphic-btn" data-bs-toggle="dropdown">
+                            <i class="bi bi-person-circle me-2"></i>
+                            <span id="userNameDisplay">المستخدم</span>
+                        </button>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" href="#" onclick="showProfile()">
+                                <i class="bi bi-person me-2"></i>المعلومات الشخصية
+                            </a></li>
+                            <li><a class="dropdown-item" href="#" onclick="showHome()">
+                                <i class="bi bi-house me-2"></i>الصفحة الرئيسية
+                            </a></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li><a class="dropdown-item" href="#" onclick="logout()">
+                                <i class="bi bi-box-arrow-right me-2"></i>تسجيل الخروج
+                            </a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </nav>
+
+        <!-- شريط المهام المخفي -->
+        <div id="taskBar" class="task-bar neumorphic-card">
+            <h4 class="mb-3">قائمة المهام</h4>
+            <div class="task-list">
+                <div class="task-item">
+                    <i class="bi bi-check-circle text-success me-2"></i>
+                    إعداد المكتبة الشخصية
+                </div>
+                <div class="task-item">
+                    <i class="bi bi-circle me-2"></i>
+                    رفع ملفات PDF الموسيقية
+                </div>
+                <div class="task-item">
+                    <i class="bi bi-circle me-2"></i>
+                    إضافة ملفات MP3
+                </div>
+                <div class="task-item">
+                    <i class="bi bi-circle me-2"></i>
+                    تسجيل إنجازات الأفراد
+                </div>
+            </div>
+        </div>
+
+        <!-- المحتوى الرئيسي -->
+        <div class="main-content">
+            <div class="container-fluid">
+                <!-- الأيقونات الرئيسية -->
+                <div class="row justify-content-center">
+                    <div class="col-lg-4 col-md-6 mb-4">
+                        <div class="category-card neumorphic-card" onclick="openCategory('pdf')">
+                            <div class="category-icon">
+                                <i class="bi bi-file-pdf text-danger"></i>
+                            </div>
+                            <h5 class="category-title">ملفات PDF</h5>
+                            <p class="category-description">الكتب والنوتات الموسيقية</p>
+                            <div class="category-count">
+                                <span id="pdfCount">0</span> ملف
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="col-lg-4 col-md-6 mb-4">
+                        <div class="category-card neumorphic-card" onclick="openCategory('mp3')">
+                            <div class="category-icon">
+                                <i class="bi bi-file-music text-info"></i>
+                            </div>
+                            <h5 class="category-title">ملفات MP3</h5>
+                            <p class="category-description">التسجيلات الصوتية</p>
+                            <div class="category-count">
+                                <span id="mp3Count">0</span> ملف
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="col-lg-4 col-md-6 mb-4">
+                        <div class="category-card neumorphic-card" onclick="openCategory('achievements')">
+                            <div class="category-icon">
+                                <i class="bi bi-trophy text-warning"></i>
+                            </div>
+                            <h5 class="category-title">إنجازات الأفراد</h5>
+                            <p class="category-description">الشهادات والجوائز</p>
+                            <div class="category-count">
+                                <span id="achievementsCount">0</span> ملف
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- نافذة عرض الملفات -->
+    <div id="fileModal" class="modal fade" tabindex="-1">
+        <div class="modal-dialog modal-xl">
+            <div class="modal-content neumorphic-card">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="modalTitle">إدارة الملفات</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <!-- أدوات التحكم -->
+                    <div class="file-controls mb-4">
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="upload-section">
+                                    <input type="file" class="form-control" id="fileUpload" multiple>
+                                    <button class="btn neumorphic-btn btn-primary mt-2" onclick="uploadFiles()">
+                                        <i class="bi bi-upload me-2"></i>رفع الملفات
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="search-section">
+                                    <div class="input-group">
+                                        <input type="text" class="form-control neumorphic-input" id="searchInput" placeholder="البحث في الملفات...">
+                                        <button class="btn neumorphic-btn btn-outline-primary" onclick="searchFiles()">
+                                            <i class="bi bi-search"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- قائمة الملفات -->
+                    <div class="files-list" id="filesList">
+                        <div class="text-center text-muted py-5">
+                            <i class="bi bi-files display-1 d-block mb-3"></i>
+                            لم يتم رفع أي ملفات بعد
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- نافذة عرض PDF المحسنة -->
+    <div id="pdfModal" class="modal fade" tabindex="-1">
+        <div class="modal-dialog modal-fullscreen">
+            <div class="modal-content neumorphic-card">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="pdfModalTitle">عرض ملف PDF</h5>
+                    <div class="pdf-controls d-flex align-items-center">
+                        <div class="btn-group me-3">
+                            <button class="btn btn-sm neumorphic-btn" onclick="zoomOut()" title="تصغير">
+                                <i class="bi bi-zoom-out"></i>
+                            </button>
+                            <button class="btn btn-sm neumorphic-btn" onclick="resetZoom()" title="إعادة تعيين">
+                                <span id="zoomLevel">100%</span>
+                            </button>
+                            <button class="btn btn-sm neumorphic-btn" onclick="zoomIn()" title="تكبير">
+                                <i class="bi bi-zoom-in"></i>
+                            </button>
+                        </div>
+                        <div class="btn-group me-3">
+                            <button class="btn btn-sm neumorphic-btn" onclick="prevPage()" title="الصفحة السابقة">
+                                <i class="bi bi-chevron-right"></i>
+                            </button>
+                            <button class="btn btn-sm neumorphic-btn" onclick="nextPage()" title="الصفحة التالية">
+                                <i class="bi bi-chevron-left"></i>
+                            </button>
+                        </div>
+                        <div class="page-info me-3">
+                            <span>صفحة <span id="currentPage">1</span> من <span id="totalPages">1</span></span>
+                        </div>
+                        <button class="btn btn-sm neumorphic-btn" onclick="downloadPDF()" title="تحميل">
+                            <i class="bi bi-download"></i>
+                        </button>
+                    </div>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body p-0 pdf-viewer-container">
+                    <div class="loading-spinner d-none" id="pdfLoading">
+                        <div class="spinner-border text-primary" role="status">
+                            <span class="visually-hidden">جاري التحميل...</span>
+                        </div>
+                        <div class="mt-2">جاري تحميل ملف PDF...</div>
+                    </div>
+                    <canvas id="pdfCanvas" style="display: none; max-width: 100%; height: auto;"></canvas>
+                    <iframe id="pdfViewer" src="" type="application/pdf" style="width: 100%; height: 80vh; border: none;"></iframe>
+                </div>
+                <div class="modal-footer">
+                    <div class="d-flex align-items-center w-100">
+                        <div class="page-navigation me-3">
+                            <div class="input-group input-group-sm" style="width: 150px;">
+                                <input type="number" class="form-control neumorphic-input" id="pageInput"
+                                       placeholder="رقم الصفحة" min="1" onchange="goToPage()">
+                                <button class="btn neumorphic-btn btn-outline-primary" onclick="goToPage()">انتقال</button>
+                            </div>
+                        </div>
+                        <div class="ms-auto">
+                            <button type="button" class="btn neumorphic-btn btn-primary me-2" onclick="printPDF()">
+                                <i class="bi bi-printer me-2"></i>طباعة
+                            </button>
+                            <button type="button" class="btn neumorphic-btn btn-secondary" data-bs-dismiss="modal">إغلاق</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- مشغل الصوت -->
+    <div id="audioPlayer" class="audio-player neumorphic-card d-none">
+        <div class="player-controls">
+            <button class="btn btn-sm neumorphic-btn" onclick="togglePlay()">
+                <i class="bi bi-play-fill" id="playIcon"></i>
+            </button>
+            <div class="player-info">
+                <div class="track-name" id="trackName">اسم الملف</div>
+                <div class="track-progress">
+                    <input type="range" class="form-range" id="progressBar" min="0" max="100" value="0">
+                </div>
+            </div>
+            <button class="btn btn-sm neumorphic-btn" onclick="closePlayer()">
+                <i class="bi bi-x"></i>
+            </button>
+        </div>
+        <audio id="audioElement"></audio>
+    </div>
+
+    <!-- مكتبة Bootstrap JS -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/js/bootstrap.bundle.min.js"></script>
+    <!-- ملف JavaScript المخصص -->
+    <script src="script.js"></script>
+</body>
+</html>
